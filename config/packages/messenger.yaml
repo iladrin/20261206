@@ -8,7 +8,7 @@ messenger:
         failed:
             dsn: 'doctrine://default?queue_name=failed'
             sign: true
-        # sync: 'sync://'
+        sync: 'sync://'
 
     routing:
         Symfony\Component\Mailer\Messenger\SendEmailMessage: async

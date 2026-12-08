@@ -1,0 +1,11 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <form action="" method="post">
+        <input type="text" name="name" placeholder="Name" />
+        <input type="email" name="email" placeholder="Email" />
+        <input type="text" name="subject" placeholder="Subject" />
+        <textarea name="message" placeholder="Message"></textarea>
+        <input type="submit" value="Send">
+    </form>
+{% endblock %}
