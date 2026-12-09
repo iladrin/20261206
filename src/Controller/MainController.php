@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Contact\ContactHandler;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,7 +22,7 @@ class MainController extends AbstractController
 
 
     #[Route('/contact', name: 'app_contact', methods: ['GET', 'POST'])]
-    public function contact(Request $request, MailerInterface $mailer): Response
+    public function contact(Request $request, ContactHandler $contactHandler): Response
     {
         if ($request->isMethod('POST')) {
             $data = $request->request->all();
@@ -31,19 +32,7 @@ class MainController extends AbstractController
             // 2. Créer un log pour signifier que l'email a été envoyé
             // 3. (optionnel) Envoyer un email de confirmation à l'utilisateur
 
-            $message = new TemplatedEmail()
-                ->subject($data['subject'])
-                ->from($data['email'])
-                ->to('contact@example.com')
-                ->text('This is the plain text content of the email.')
-                ->htmlTemplate('emails/contact.html.twig')
-                ->context([
-                    'name' => $data['name'],
-                    'subject' => $data['subject'],
-                    'message' => $data['message'],
-                ]);
-
-            $mailer->send($message);
+            dump($contactHandler)->handle($data);
         }
 
         return $this->render('main/contact.html.twig');
