@@ -13,3 +13,10 @@ symfony console importmap:install
 ```shell
 symfony console messenger:consume -vvv
 ```
+
+## Lancement du serveur
+
+```shell
+symfony server:start
+# Ou en background: symfony server:start -d
+```
