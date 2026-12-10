@@ -5,6 +5,7 @@
 ```shell
 symfony composer install
 symfony console messenger:setup-transports
+symfony console importmap:install
 ```
 
 ## Envoi de messages en asynchrone

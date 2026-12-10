@@ -1,9 +1,36 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Accueil{% endblock %}
+{% block title %}Accueil | Formation Symfony{% endblock %}
 
 
 {% block body %}
-    <h1>Accueil</h1>
+    <section class="hero page-width">
+        <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true">✳</span> Un espace pour apprendre</p>
+            <h1>Bienvenue dans votre <em>aventure Symfony.</em></h1>
+            <p class="hero-intro">Un peu de curiosité, beaucoup de pratique et une question à la fois : avançons ensemble dans la découverte de Symfony.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#">Nous écrire</a>
+                <a class="text-link" href="#bienvenue">Découvrir cet espace <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-card"><span class="art-spark">✳</span><span>Formation<br>Symfony<span class="art-dot">.</span></span><small>VOTRE EXPÉRIENCE COMMENCE ICI</small></div>
+            <span class="art-note">Bonne découverte !</span>
+        </div>
+    </section>
+    <section id="bienvenue" class="welcome-section">
+        <div class="page-width welcome-grid">
+            <div>
+                <p class="eyebrow">01 / Bienvenue</p>
+                <h2>Chaque question est un <em>bon début.</em></h2>
+            </div>
+            <div class="welcome-copy">
+                <p>Que vous découvriez Symfony ou que vous approfondissiez vos connaissances, prenez le temps d’explorer et d’apprendre à votre rythme. N’hésitez pas à tester, faites des erreurs et apprenez.</p>
+            </div>
+        </div>
+    </section>
 
 {% endblock %}

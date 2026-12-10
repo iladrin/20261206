@@ -2,3 +2,4 @@
 translation:
     default_path: '%kernel.project_dir%/translations'
     providers:
+    fallbacks: ['fr']

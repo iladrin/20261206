@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
+        <title>{% block title %}Formation Symfony{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
         {% endblock %}
@@ -20,6 +20,29 @@
         {% endif %}
     </head>
     <body>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <nav class="site-nav page-width" aria-label="Navigation principale">
+            <a class="brand" href="#">
+                <span class="brand-mark" aria-hidden="true">S<span>.</span></span>
+                <span>Formation <strong>Symfony</strong></span>
+            </a>
+            <div class="nav-links">
+                <a href="#">Accueil</a>
+                <a href="#">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenu" class="site-main">
         {% block body %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="page-width footer-content">
+            <span>Formation Symfony <span aria-hidden="true">✳</span></span>
+            <span>Une formation PLB, par Benoît Tavernier</span>
+        </div>
+    </footer>
     </body>
 </html>

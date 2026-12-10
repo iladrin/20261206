@@ -1,11 +1,19 @@
 {% extends "base.html.twig" %}
 
+{% block title %}Contact | Formation Symfony{% endblock %}
+
 {% block body %}
-    <form action="" method="post">
-        <input type="text" name="name" placeholder="Name" />
-        <input type="email" name="email" placeholder="Email" />
-        <input type="text" name="subject" placeholder="Subject" />
-        <textarea name="message" placeholder="Message"></textarea>
-        <input type="submit" value="Send">
-    </form>
+    <section class="contact-layout page-width">
+        <div class="contact-intro">
+            <p class="eyebrow"><span aria-hidden="true">✳</span> Restons en contact</p>
+            <h1>Une question ? <em>Écrivez-nous.</em></h1>
+            <p>Une idée, une question sur la formation ou simplement envie d’échanger ? Laissez-nous un message.</p>
+            <span class="contact-decoration" aria-hidden="true">✳</span>
+        </div>
+        <div class="form-card">
+            <p class="form-kicker">À vous la parole</p>
+            <h2>Envoyez un message</h2>
+            {{ form(contact_form) }}
+        </div>
+    </section>
 {% endblock %}

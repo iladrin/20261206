@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Contact\ContactData;
 use App\Contact\ContactHandler;
+use App\Form\ContactType;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -10,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Service\Attribute\Required;
 
 class MainController extends AbstractController
@@ -22,19 +25,36 @@ class MainController extends AbstractController
 
 
     #[Route('/contact', name: 'app_contact', methods: ['GET', 'POST'])]
-    public function contact(Request $request, ContactHandler $contactHandler): Response
+    public function contact(Request $request, ContactHandler $contactHandler, ValidatorInterface $validator): Response
     {
-        if ($request->isMethod('POST')) {
-            $data = $request->request->all();
+//        if ($request->isMethod('POST')) {
+//            $data = $request->request->all();
+//
+//            $contactData = new ContactData();
+//            $contactData->name = $data['name'] ?? null;
+//            $contactData->email = $data['email'] ?? null;
+//            $contactData->subject = $data['subject'] ?? null;
+//            $contactData->message = $data['message'] ?? null;
+//
+//            $violations = $validator->validate($contactData);
+//
+//            if (count($violations) === 0) {
+//
+//                dump($contactHandler)->handle($contactData);
+//
+//            }
+//        }
 
-            // Dans un nouveau service :
-            // 1. Envoyer l'email de contact
-            // 2. Créer un log pour signifier que l'email a été envoyé
-            // 3. (optionnel) Envoyer un email de confirmation à l'utilisateur
+        $form = $this->createForm(ContactType::class);
+        $form->handleRequest($request);
 
-            dump($contactHandler)->handle($data);
+        if ($form->isSubmitted() && $form->isValid()) {
+
+            $contactHandler->handle($form->getData());
         }
 
-        return $this->render('main/contact.html.twig');
+        return $this->render('main/contact.html.twig', [
+            'contact_form' => $form->createView(),
+        ]);
     }
 }
