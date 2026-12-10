@@ -24,13 +24,13 @@
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
         <nav class="site-nav page-width" aria-label="Navigation principale">
-            <a class="brand" href="#">
+            <a class="brand" href="{{ path('app_home') }}">
                 <span class="brand-mark" aria-hidden="true">S<span>.</span></span>
                 <span>Formation <strong>Symfony</strong></span>
             </a>
             <div class="nav-links">
-                <a href="#">Accueil</a>
-                <a href="#">Contact</a>
+                <a href="{{ path('app_home') }}">Accueil</a>
+                <a href="{{ path('app_contact') }}">Contact</a>
             </div>
         </nav>
     </header>

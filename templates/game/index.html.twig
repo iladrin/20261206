@@ -1,0 +1,13 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Nos jeux | Formation Symfony{% endblock %}
+
+{% block body %}
+    <ul>
+        {% for game in games %}
+            <li><a href="{{ path('app_game_show', {'id': game.id }) }}">{{ game.name }}</a></li>
+        {% else %}
+            <li>Aucun jeu connu</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -20,3 +20,12 @@ symfony console messenger:consume -vvv
 symfony server:start
 # Ou en background: symfony server:start -d
 ```
+
+### Informations métier
+
+Jeux de société
+- nom
+- description
+- prix
+- nombre de joueurs (min: 1, max: 10)
+- mis en avant (starred) ?
