@@ -1,0 +1,40 @@
+- game: catan
+  score: 4
+  title: 'Une partie animée'
+  message: 'Les échanges de ressources rendent chaque partie différente.'
+- game: catan
+  score: 3
+  title: 'À découvrir'
+  message: 'Les règles demandent un peu de temps pour être comprises.'
+- game: behind
+  score: 5
+  title: 'Une belle énigme'
+  message: 'Le format compact est pratique et les déductions sont plaisantes.'
+- game: ticket_to_ride
+  score: 5
+  title: 'Voyage en famille'
+  message: 'Les trajets sont faciles à comprendre et les choix restent intéressants.'
+- game: carcassonne
+  score: 4
+  title: 'Des paysages à construire'
+  message: 'Les tuiles composent une carte différente à chaque partie.'
+- game: azul
+  score: 4
+  title: 'Coloré et tactique'
+  message: 'Le choix des carreaux réserve quelques décisions difficiles.'
+- game: splendor
+  score: 4
+  title: 'Rapide à apprendre'
+  message: 'Les tours sont courts et les parties donnent envie de rejouer.'
+- game: dixit
+  score: 5
+  title: 'Place à l’imagination'
+  message: 'Les illustrations inspirent des indices amusants.'
+- game: skyjo
+  score: 3
+  title: 'Un jeu accessible'
+  message: 'Une partie légère qui se joue facilement en groupe.'
+- game: pandemic
+  score: 4
+  title: 'Tous ensemble'
+  message: 'La coopération est nécessaire pour trouver les remèdes à temps.'

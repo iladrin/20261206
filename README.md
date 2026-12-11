@@ -29,3 +29,9 @@ Jeux de société
 - prix
 - nombre de joueurs (min: 1, max: 10)
 - mis en avant (starred) ?
+
+Review
+- score
+- titre
+- message
+

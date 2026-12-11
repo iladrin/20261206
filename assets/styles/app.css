@@ -69,13 +69,28 @@ h1 em, h2 em { color: #748d57; font-weight: normal; }
 .form-card input, .form-card textarea { display: block; width: 100%; padding: 12px; border: 1px solid #b9c9b8; border-radius: 3px; background: #fafbf8; color: var(--ink); }
 .form-card textarea { min-height: 140px; resize: vertical; }
 .form-card ul { padding-left: 20px; color: #a12e26; font-size: 14px; }
+.game-catalogue, .game-detail { padding-block: 90px 110px; }
+.game-intro { max-width: 600px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 30px; margin-top: 48px; }
+.game-card { background: white; border: 1px solid var(--line); box-shadow: 8px 8px 0 #e7eddf; }
+.game-cover { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e6ecd9; }
+.game-card-body { padding: 28px; }
+.game-card h2 { margin: 12px 0; font-size: 30px; }
+.game-card h2 a { text-decoration: none; }
+.game-card h2 a:hover { text-decoration: underline; }
+.game-card-body > p:not(.form-kicker):not(.game-meta) { color: var(--muted); line-height: 1.6; }
+.game-meta { margin-block: 24px; color: #647d55; font-size: 14px; font-weight: bold; }
+.game-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.game-detail .eyebrow { margin-top: 48px; }
+.game-detail-cover { box-shadow: 12px 12px 0 #c4d6aa; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-content { display: flex; justify-content: space-between; gap: 16px; padding-block: 28px; color: var(--muted); font-size: 13px; }
 .footer-content span:first-child { color: var(--ink); font-weight: bold; }
 .footer-content span span { color: #8ba369; }
 @media (max-width: 760px) {
     .site-nav { min-height: 76px; }
-    .hero, .contact-layout { grid-template-columns: 1fr; gap: 45px; padding-block: 65px; }
+    .hero, .contact-layout, .game-detail { grid-template-columns: 1fr; gap: 45px; padding-block: 65px; }
+    .game-catalogue { padding-block: 65px; }
     .hero-art { min-height: 350px; }
     .welcome-grid { grid-template-columns: 1fr; gap: 24px; }
     .welcome-section { padding-block: 60px; }

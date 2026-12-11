@@ -1,0 +1,71 @@
+catan:
+    name: 'Catan : Sur La Route'
+    description: >-
+        Catan : Sur La Route est un jeu de société de type cartes et
+        de construction. Le jeu est joué sur un plateau de jeu
+        représentant une carte de la planète Terre, avec des continents
+        et des océans. Les joueurs construisent des villes et des routes
+        sur le plateau, en utilisant des cartes de ressources et des
+        pièces de monnaie.
+    price: '13.50'
+    player_min: 3
+    player_max: 4
+    starred: true
+behind:
+    name: 'Behind Shot : À l’Affiche'
+    description: >-
+        Behind Shot : À l'Affiche est un jeu coopératif de logique
+        et de déduction, jouable seul ou à plusieurs. Dans ce jeu de
+        société, retrouvez le format compact de Behind avec une
+        énigme experte de 49 tuiles inspirée des jeux de lettres.
+    price: '8.50'
+    player_min: 1
+    starred: true
+ticket_to_ride:
+    name: 'Les Aventuriers du Rail'
+    description: 'Reliez des villes par des lignes de chemin de fer et remplissez vos objectifs de voyage.'
+    price: '44.90'
+    player_min: 2
+    player_max: 5
+carcassonne:
+    name: Carcassonne
+    description: 'Construisez un paysage médiéval avec des tuiles et placez vos partisans pour gagner des points.'
+    price: '29.90'
+    player_min: 2
+    player_max: 5
+azul:
+    name: Azul
+    description: 'Choisissez des carreaux colorés pour décorer votre mur et former les plus belles combinaisons.'
+    price: '39.90'
+    player_min: 2
+    player_max: 4
+splendor:
+    name: Splendor
+    description: 'Collectionnez des jetons de pierres précieuses pour acquérir des cartes et attirer les nobles.'
+    price: '34.90'
+    player_min: 2
+    player_max: 4
+dixit:
+    name: Dixit
+    description: 'Faites deviner une carte illustrée à partir d’un indice sans être trop évident.'
+    price: '34.90'
+    player_min: 3
+    player_max: 6
+skyjo:
+    name: Skyjo
+    description: 'Échangez et révélez vos cartes pour obtenir le moins de points possible.'
+    price: '16.90'
+    player_min: 2
+    player_max: 8
+seven_wonders:
+    name: '7 Wonders'
+    description: 'Développez votre cité antique en choisissant des cartes au fil de trois âges.'
+    price: '44.90'
+    player_min: 3
+    player_max: 7
+pandemic:
+    name: Pandemic
+    description: 'Coopérez pour contenir les épidémies et découvrir les remèdes avant la fin de la partie.'
+    price: '39.90'
+    player_min: 2
+    player_max: 4

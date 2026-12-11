@@ -3,11 +3,26 @@
 {% block title %}Nos jeux | Formation Symfony{% endblock %}
 
 {% block body %}
-    <ul>
+    <section class="game-catalogue page-width">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> À vous de jouer</p>
+        <h1>Découvrez nos <em>jeux de société.</em></h1>
+        <p class="game-intro">Explorez notre catalogue et trouvez votre prochain jeu.</p>
+        <div class="game-grid">
         {% for game in games %}
-            <li><a href="{{ path('app_game_show', {'id': game.id }) }}">{{ game.name }}</a></li>
+            <article class="game-card">
+                <img class="game-cover" src="{{ asset('images/game-placeholder.svg') }}" alt="">
+                <div class="game-card-body">
+                    {% if game.starred %}<p class="form-kicker">✳ À découvrir</p>{% endif %}
+                    <h2><a href="{{ path('app_game_show', {id: game.id}) }}">{{ game.name }}</a></h2>
+                    <p>{{ game.reviews.count }} avis</p>
+                    <p>{{ game.description }}</p>
+                    <p class="game-meta">{{ game.playerMin }}{% if game.playerMax is not null and game.playerMax != game.playerMin %} à {{ game.playerMax }}{% elseif game.playerMax is null %} et plus{% endif %} joueur{% if game.playerMin > 1 or game.playerMax is null or game.playerMax > 1 %}s{% endif %} · {{ game.price|number_format(2, ',', ' ') }} €</p>
+                    <a class="text-link" href="{{ path('app_game_show', {id: game.id}) }}">Voir le jeu <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
         {% else %}
-            <li>Aucun jeu connu</li>
+            <p>Aucun jeu disponible pour le moment.</p>
         {% endfor %}
-    </ul>
+        </div>
+    </section>
 {% endblock %}

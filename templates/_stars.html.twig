@@ -1,0 +1,9 @@
+{% macro stars(score, max) %}
+    {% for rating in 1..max %}
+        {% if score >= rating %}
+            ★
+        {% else %}
+            ☆
+        {% endif %}
+    {% endfor %}
+{% endmacro %}

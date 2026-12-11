@@ -16,6 +16,17 @@ class GameRepository extends ServiceEntityRepository
         parent::__construct($registry, Game::class);
     }
 
+    public function findAllWithReviews(): iterable
+    {
+        return $this
+            ->getEntityManager()
+            ->createQuery(
+                <<<DQL
+                    SELECT g,r FROM App\Entity\Game g JOIN g.reviews r
+                    DQL)
+            ->getResult();
+    }
+
 //    /**
 //     * @return Game[] Returns an array of Game objects
 //     */

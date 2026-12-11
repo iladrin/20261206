@@ -1,12 +1,33 @@
 {% extends 'base.html.twig' %}
+{% import '_stars.html.twig' as macro %}
+
+{% block title %}{{ game.name }} | Formation Symfony{% endblock %}
 
 {% block body %}
-{{ dump(game) }}
+    <section class="game-detail page-width">
+        <div>
+            <a class="text-link" href="{{ path('app_game_index') }}"><span aria-hidden="true">←</span> Retour au catalogue</a>
+            <p class="eyebrow"><span aria-hidden="true">✳</span> Jeu de société</p>
+            <h1>{{ game.name }}</h1>
+            {% if game.starred %}<p class="form-kicker">✳ À découvrir</p>{% endif %}
+            <p class="game-intro">{{ game.description }}</p>
+            <p class="game-meta">{{ game.playerMin }}{% if game.playerMax is not null and game.playerMax != game.playerMin %} à {{ game.playerMax }}{% elseif game.playerMax is null %} et plus{% endif %} joueur{% if game.playerMin > 1 or game.playerMax is null or game.playerMax > 1 %}s{% endif %} · {{ game.price|number_format(2, ',', ' ') }} €</p>
+        </div>
+        <img class="game-cover game-detail-cover" src="{{ asset('images/game-placeholder.svg') }}" alt="">
+    </section>
 
-    <a href="{{ path('app_game_index') }}">Retour au catalogue</a>
-{% endblock %}
-
-{% block title %}
-
+    <section class="game-detail-reviews page-width mb-5">
+        <div>
+            <h2>Avis des joueurs</h2>
+            <ul >
+                {% for review in game.reviews %}
+                    <li class="mb-2" style="list-style: none;">
+                        <div class="eyebrow">{{ macro.stars(review.score, 5) }}{{ review.title }}</div>
+                        <div>{{ review.message }}</div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
 {% endblock %}
 
