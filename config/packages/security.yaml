@@ -41,7 +41,7 @@ security:
         ROLE_GAME_SHOW: ~
         ROLE_GAME_MANAGER: [ROLE_GAME_LIST, ROLE_GAME_SHOW]
 
-        ROLE_USER: ROLE_GAME_MANAGER
+        ROLE_ADMIN: ROLE_GAME_MANAGER
 
     # Note: Only the *first* matching rule is applied
     access_control:

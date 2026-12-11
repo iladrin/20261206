@@ -4,12 +4,18 @@ namespace App\DataFixtures;
 
 use App\Entity\Game;
 use App\Entity\Review;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Yaml\Yaml;
+use Symfony\Contracts\Service\Attribute\Required;
 
 class AppFixtures extends Fixture
 {
+    #[Required]
+    public UserPasswordHasherInterface $userPasswordHasher;
+
     public function load(ObjectManager $manager): void
     {
         $games = [];
@@ -41,6 +47,18 @@ class AppFixtures extends Fixture
             $games[$data['game']]->addReview($review);
 
             $manager->persist($review);
+        }
+
+        foreach (Yaml::parseFile(__DIR__.'/data/users.yaml') as $data) {
+            $user = new User()
+                ->setEmail($data['email'])
+                ->setRoles($data['roles']);
+
+            $user->setPassword(
+                $this->userPasswordHasher->hashPassword($user, $data['password'])
+            );
+
+            $manager->persist($user);
         }
 
         $manager->flush();

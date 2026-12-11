@@ -1,0 +1,11 @@
+- email: admin@plb.fr
+  password: training
+  roles: ['ROLE_ADMIN']
+
+- email: fabrice@fabrice.me
+  password: fabrice
+  roles: ['ROLE_USER']
+
+- email: benoit@benoit.me
+  password: benoit
+  roles: ['ROLE_USER']
