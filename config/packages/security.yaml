@@ -6,7 +6,11 @@ security:
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        # used to reload user from session & other features (e.g. switch_user)
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
 
     firewalls:
         dev:
@@ -15,14 +19,29 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
             user_checker_on_refresh: true
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+            logout:
+                path: app_logout
+                # where to redirect after logout
+                target: app_home
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
+
+    role_hierarchy:
+        ROLE_GAME_LIST: ~
+        ROLE_GAME_SHOW: ~
+        ROLE_GAME_MANAGER: [ROLE_GAME_LIST, ROLE_GAME_SHOW]
+
+        ROLE_USER: ROLE_GAME_MANAGER
 
     # Note: Only the *first* matching rule is applied
     access_control:

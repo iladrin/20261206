@@ -32,6 +32,17 @@
                 <a href="{{ path('app_home') }}" {% if app.current_route == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
                 <a href="{{ path('app_game_index') }}" {% if app.current_route starts with 'app_game' %}aria-current="page"{% endif %}>Jeux</a>
                 <a href="{{ path('app_contact') }}" {% if app.current_route == 'app_contact' %}aria-current="page"{% endif %}>Contact</a>
+
+                {% if app.user %}
+                    <a href="{{ path('app_logout') }}">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" {% if app.current_route == 'app_login' %}aria-current="page"{% endif %}>Connexion</a>
+                    <a href="{{ path('app_register') }}" {% if app.current_route == 'app_register' %}aria-current="page"{% endif %}>Créer un compte</a>
+                {% endif %}
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="#" {% if app.current_route starts with 'app_game' %}aria-current="page"{% endif %}>Administration</a>
+                {% endif %}
             </div>
         </nav>
     </header>
